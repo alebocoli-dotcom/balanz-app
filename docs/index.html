@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balanz — Centro de Ayuda y Descargas</title>
+  <link rel="icon" type="image/png" href="assets/balanz_icon.png" />
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-2: #1b3661;
+      --gold: #d4a63f;
+      --gold-dark: #b68a28;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #047857;
+      --amber: #b45309;
+      --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--navy);
+      color: #f1f5f9;
+      position: fixed;
+      inset: 0 auto 0 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 40;
+      overflow-y: auto;
+      border-right: 1px solid rgba(255,255,255,0.08);
+    }
+    .brand {
+      padding: 20px 18px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand img { width: 42px; height: 42px; object-fit: contain; }
+    .brand h1 { font-size: 18px; margin: 0; letter-spacing: 0.2px; color: #fff; }
+    .brand p { font-size: 11px; margin: 2px 0 0; color: #cbd5e1; }
+    .search-box { padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .search-box input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box input::placeholder { color: #cbd5e1; }
+    .search-box input:focus { border-color: var(--gold); background: rgba(255,255,255,0.14); }
+    .nav { padding: 10px 8px 24px; flex: 1; }
+    .nav-group {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      padding: 12px 12px 4px;
+      font-weight: 700;
+    }
+    .nav a {
+      display: block;
+      padding: 7px 12px;
+      border-radius: 6px;
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav a:hover, .nav a.active {
+      background: rgba(212, 166, 63, 0.18);
+      color: #fff;
+      font-weight: 600;
+    }
+    /* Mobile top bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 54px;
+      background: var(--navy);
+      color: #fff;
+      padding: 0 14px;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .mobile-bar button {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.3);
+      color: #fff;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    /* Main */
+    main {
+      margin-left: 280px;
+      flex: 1;
+      max-width: 980px;
+      padding: 36px 40px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 34px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 8px 24px rgba(15, 35, 66, 0.14);
+    }
+    .hero-top { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .hero-top img { width: 72px; height: 72px; object-fit: contain; }
+    .hero h2 { font-size: 28px; margin: 0 0 6px; line-height: 1.2; }
+    .hero p { margin: 0; color: #e2e8f0; max-width: 640px; font-size: 15px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover { background: var(--gold-dark); color: #fff; }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-light:hover { background: #f1f5f9; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #f8fafc;
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    section.doc-sec {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      scroll-margin-top: 20px;
+    }
+    section.doc-sec h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mod-tag {
+      background: var(--navy);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .callout {
+      background: #fffbeb;
+      border-left: 4px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin: 14px 0;
+      font-size: 14px;
+      color: #78350f;
+    }
+    .callout.info { background: #eff6ff; border-color: var(--blue); color: #1e3a8a; }
+    .callout.ok { background: #ecfdf5; border-color: var(--green); color: #065f46; }
+    ul, ol { padding-left: 22px; margin: 8px 0 12px; }
+    li { margin-bottom: 6px; font-size: 14.5px; }
+    code {
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .shot {
+      margin: 14px 0 4px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption {
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f1f5f9; color: var(--navy); font-weight: 700; }
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    summary { font-weight: 700; color: var(--navy); cursor: pointer; font-size: 14.5px; }
+    details p { margin: 8px 0 0; font-size: 14px; color: var(--text); }
+    .hidden-by-search { display: none !important; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 32px;
+    }
+    @media (max-width: 900px) {
+      .mobile-bar { display: flex; }
+      .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; padding-top: 54px; }
+      .sidebar.open { transform: translateX(0); }
+      main { margin-left: 0; padding: 72px 16px 60px; }
+      .hero { padding: 24px 20px; }
+      .hero h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-bar">
+    <strong>Balanz — Centro de Ayuda</strong>
+    <button type="button" id="btnMenu">☰ Menú</button>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="assets/balanz_icon.png" alt="Logo Balanz" />
+      <div>
+        <h1>Balanz</h1>
+        <p>Gestión de Tesorería Masónica</p>
+      </div>
+    </div>
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Buscar módulo o tema..." />
+    </div>
+    <nav class="nav" id="navLinks">
+      <div class="nav-group">Inicio</div>
+      <a href="#descarga">Descargar e Intro</a>
+      <a href="#instalacion">Instalar y Actualizar</a>
+      <a href="#configuracion">Configuración y Acceso</a>
+      <a href="#roles">Permisos y Solo Lectura</a>
+
+      <div class="nav-group">Los 11 Módulos</div>
+      <a href="#mod1">1. Panel Principal</a>
+      <a href="#mod2">2. Miembros y Cuotas</a>
+      <a href="#mod3">3. Ingresos, Gastos y Recibos</a>
+      <a href="#mod4">4. Libramientos y Cheques</a>
+      <a href="#mod5">5. Libro de Caja y Conciliación</a>
+      <a href="#mod6">6. Depósitos y Retiros</a>
+      <a href="#mod7">7. Liquidación a la Gran Logia</a>
+      <a href="#mod8">8. Tarifas Editables</a>
+      <a href="#mod9">9. Balance y Cierre Anual</a>
+      <a href="#mod10">10. Usuarios y Correos (SMTP)</a>
+      <a href="#mod11">11. Presupuesto Anual Oficial</a>
+
+      <div class="nav-group">Mantenimiento</div>
+      <a href="#respaldos">Respaldos .ZIP y Restauración</a>
+      <a href="#desinstalar">Cómo Desinstalar</a>
+      <a href="#faq">Preguntas Frecuentes</a>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero" id="descarga">
+      <div class="hero-top">
+        <img src="assets/balanz_icon.png" alt="Icono oficial de Balanz" />
+        <div>
+          <h2>Balanz — Sistema de Gestión de la Tesorería</h2>
+          <p>Aplicación de escritorio gratuita y 100% offline para logias masónicas cubanas. Base de datos cifrada AES-256-GCM, 11 módulos contables integrados y liquidación oficial a la Gran Logia.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://github.com/alebocoli-dotcom/balanz-tesoreria/releases/latest" target="_blank" rel="noopener">⬇ Descargar última versión (.exe)</a>
+        <a class="btn btn-light" href="Manual_de_Usuario_Balanz_Actualizado.pdf" target="_blank" rel="noopener">📄 Descargar Manual PDF (31 pp.)</a>
+        <a class="btn btn-outline" href="https://github.com/alebocoli-dotcom/balanz-tesoreria/releases" target="_blank" rel="noopener">Historial de versiones</a>
+      </div>
+      <div class="badges">
+        <span class="badge">Windows 10 / 11 (64 bits)</span>
+        <span class="badge">Offline primero</span>
+        <span class="badge">Cifrado AES-256-GCM</span>
+        <span class="badge">Autor: V.M. Alejandro Emilio Borrell Colina</span>
+      </div>
+    </div>
+
+    <section class="doc-sec" id="instalacion" data-keywords="instalar actualizar windows smartscreen exe icono">
+      <h3>Instalación Segura y Actualización de Versión</h3>
+      <ol>
+        <li>Descarga el instalador <code>Balanz-Setup-x.x.x.exe</code> desde el botón superior <strong>Descargar última versión</strong>.</li>
+        <li>Cierra cualquier copia abierta de Balanz antes de iniciar.</li>
+        <li>Ejecuta el archivo. Si Windows SmartScreen muestra un aviso de editor desconocido, pulsa <strong>Más información</strong> y luego <strong>Ejecutar de todas formas</strong>.</li>
+        <li>Si ya tenías una versión instalada con datos, selecciona <strong>Actualizar la Versión</strong>: reemplaza solo el programa y conserva intactos tu base de datos cifrada, miembros, cuotas, recibos y logotipo.</li>
+      </ol>
+      <div class="callout ok">
+        <strong>Protección anti-bloqueo al actualizar:</strong> el sistema migra de forma segura las contraseñas heredadas e impide desactivar o eliminar al último usuario <strong>Tesorero</strong> activo.
+      </div>
+    </section>
+
+    <section class="doc-sec" id="configuracion" data-keywords="configuracion inicial login logo tesorero usuario enter">
+      <h3>Configuración Inicial y Acceso</h3>
+      <p>En la primera ejecución verás la pantalla de <strong>Configuración Inicial</strong>:</p>
+      <ul>
+        <li><strong>Logia y Directorio de Cuba:</strong> selecciona tu taller del directorio oficial de 324 logias o escríbelo manualmente.</li>
+        <li><strong>Saldos Iniciales:</strong> declara el saldo de apertura de <strong>Banco</strong> y <strong>Caja (Efectivo en Tesorero)</strong>.</li>
+        <li><strong>Logotipo (.PNG):</strong> se imprime en todos los PDF oficiales (excepto la planilla de Liquidación a la Gran Logia).</li>
+        <li><strong>Usuario Tesorero:</strong> crea la cuenta administradora principal y su correo para recuperación.</li>
+        <li><strong>Importación desde Scriba (.xls / .xlsx):</strong> opcional para cargar tu padrón sin digitar hermano por hermano.</li>
+      </ul>
+      <figure class="shot">
+        <img src="screenshots/00_login.png" alt="Pantalla de acceso de Balanz" />
+        <figcaption>Pantalla de acceso: los botones de escritura permanecen ocultos hasta iniciar sesión.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="roles" data-keywords="roles permisos tesorero secretario solo lectura seguridad">
+      <h3>Política de Usuarios, Permisos y Solo Lectura</h3>
+      <table>
+        <thead>
+          <tr><th>Rol</th><th>Qué puede hacer</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Tesorero</strong></td>
+            <td>Acceso completo: registrar/anular cuotas, recibos, gastos, libramientos, conciliaciones, liquidación GL, presupuesto, cierre anual y respaldos <code>.ZIP</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Otros perfiles (Solo lectura)</strong></td>
+            <td>Consulta los 11 módulos, filtra información, exporta reportes PDF/XLS y abre archivos históricos <code>.json</code>. Los botones de edición, anulación y respaldo se ocultan automáticamente.</td>
+          </tr>
+        </tbody>
+      </table>
+      <figure class="shot">
+        <img src="screenshots/11_readonly.png" alt="Modo Solo lectura" />
+        <figcaption>Sesión en modo Solo lectura con insignia ámbar en el menú lateral.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod1" data-keywords="panel principal dashboard alertas notificaciones kpi graficas formato dinero">
+      <h3><span class="mod-tag">Mód. 1</span> Panel Principal — Estado del Tesoro</h3>
+      <p>Muestra en tiempo real el <strong>Total del Tesoro (Banco + Caja)</strong>, filtros por período/categoría y cuatro gráficas exportables a Excel. Todos los montos del sistema usan el formato unificado <strong>100.00 / 1.000.00 / 10.000.00</strong>.</p>
+      <ul>
+        <li><strong>Avisos preventivos inteligentes:</strong> alerta sobre respaldo <code>.ZIP</code> vencido (≥7 días), cierre fiscal pendiente, diferencia real de conciliación (<code>validacion_diferencia</code>), mes anterior sin conciliar ni cerrar, presupuesto al ≥80%/≥100%, hermanos con 3+ meses pendientes y liquidación GL pendiente.</li>
+        <li><strong>Acción directa y cierre automático:</strong> al pulsar el botón del aviso (ej. <em>Ir a Liquidación</em>), Balanz autorellena el año y el mes exactos. Al guardar la tarea, el aviso desaparece de inmediato.</li>
+        <li><strong>Botón × (Ocultar por esta sesión):</strong> disponible únicamente en avisos informativos (ámbar y azul); las alertas críticas rojas permanecen visibles hasta resolverse.</li>
+      </ul>
+      <figure class="shot">
+        <img src="screenshots/01_dashboard.png" alt="Panel Principal" />
+        <figcaption>Panel Principal con KPIs, filtros dinámicos y gráficas exportables.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod2" data-keywords="miembros cuotas padron scriba pdf cuenta exonerado moroso">
+      <h3><span class="mod-tag">Mód. 2</span> Miembros y Cuotas</h3>
+      <p>Gestiona el padrón de hermanos, importación desde <strong>Scriba</strong>, buscador en vivo y matriz de cuotas de enero a diciembre. Incluye el botón individual <strong>PDF Cuenta</strong> por hermano para emitir su estado de cuenta anual.</p>
+      <figure class="shot">
+        <img src="screenshots/02_miembros.png" alt="Miembros y Cuotas" />
+        <figcaption>Control anual de cuotas por miembro con filtros de estado y botón PDF Cuenta.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod3" data-keywords="ingresos gastos recibos modelo 1.5.2 orden de pago importe anular">
+      <h3><span class="mod-tag">Mód. 3</span> Ingresos, Gastos y Recibos</h3>
+      <p>Centraliza el registro de entradas (<strong>Recibo Modelo 1.5.2</strong> con método de pago Efectivo / Transferencia / Cheque) y salidas (<strong>Orden de Pago / Libramiento</strong>). Todos los campos de importe permiten escritura directa sin flechas, aceptando punto o coma decimal. Solo el Tesorero puede <strong>Anular</strong> recibos o gastos (dejando registro en auditoría).</p>
+      <figure class="shot">
+        <img src="screenshots/03_ingresos.png" alt="Ingresos, Gastos y Recibos" />
+        <figcaption>Módulo de Ingresos, Gastos y Recibos con cálculo automático de saldos.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod4" data-keywords="libramientos cheques orden pago pdf reimprimir">
+      <h3><span class="mod-tag">Mód. 4</span> Libramientos y Cheques</h3>
+      <p>Historial completo de órdenes de pago y cheques emitidos. Permite filtrar por fecha, beneficiario o referencia, exportar el listado en PDF/XLSX y reimprimir cualquier orden individual con el botón <strong>PDF Libramiento</strong>.</p>
+      <figure class="shot">
+        <img src="screenshots/04_libramientos.png" alt="Libramientos y Cheques" />
+        <figcaption>Historial de libramientos con botón individual PDF Libramiento.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod5" data-keywords="libro caja conciliacion bancaria cerrar mes bloquear">
+      <h3><span class="mod-tag">Mód. 5</span> Libro de Caja y Conciliación</h3>
+      <p>Emite el <strong>Libro de Caja</strong> oficial de 6 columnas y realiza la <strong>Conciliación Bancaria Mensual</strong> con guardado cifrado inmediato (<code>safeAutoPersist</code>). Los 4 campos de monto permiten escribir cifras completas directamente sin flechas (ej. <code>10.000.00</code>). También permite <strong>Cerrar / Reabrir</strong> meses para bloquear cambios accidentales.</p>
+      <figure class="shot">
+        <img src="screenshots/05_caja.png" alt="Libro de Caja y Conciliación" />
+        <figcaption>Conciliación Bancaria Mensual e historial de cierres.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod6" data-keywords="depositos retiros banco efectivo transferencia">
+      <h3><span class="mod-tag">Mód. 6</span> Depósitos y Retiros en el Banco</h3>
+      <p>Controla los traspasos entre el efectivo en poder del Tesorero (Caja) y la cuenta bancaria de la logia, manteniendo siempre cuadrado el <strong>Total del Tesoro</strong>.</p>
+      <figure class="shot">
+        <img src="screenshots/06_bancos.png" alt="Depósitos y Retiros" />
+        <figcaption>Registro de movimientos bancarios internos.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod7" data-keywords="liquidacion gran logia modelo 111-253 plantilla xlsx pdf">
+      <h3><span class="mod-tag">Mód. 7</span> Liquidación a la Gran Logia</h3>
+      <p>Genera el <strong>Modelo de Liquidación a la Gran Logia</strong> con precarga automática de Maestros, Compañeros y Aprendices activos desde el Módulo 2. Exporta tanto el <strong>Excel oficial de 4 hojas</strong> (conservando fórmulas) como el <strong>PDF exacto</strong> de la planilla.</p>
+      <div class="callout info">
+        El año y el mes se inicializan dinámicamente con el período activo. Al pulsar <strong>Guardar Liquidación</strong> se cifra y guarda en disco al instante, eliminando de inmediato el aviso del Panel Principal.
+      </div>
+      <figure class="shot">
+        <img src="screenshots/07_liquidacion.png" alt="Liquidación a la Gran Logia" />
+        <figcaption>Modelo de Liquidación a la Gran Logia con precarga automática.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod8" data-keywords="tarifas editables conceptos gran logia presupuesto tope">
+      <h3><span class="mod-tag">Mód. 8</span> Tarifas Editables</h3>
+      <p>Permite ajustar los montos de cuotas, derechos y los <strong>14 conceptos oficiales de la Gran Logia</strong> sin necesidad de actualizar el programa, además de configurar los topes anuales por tipo de gasto.</p>
+      <figure class="shot">
+        <img src="screenshots/08_tarifas.png" alt="Tarifas Editables" />
+        <figcaption>Configuración de tarifas locales y oficiales de la Gran Logia.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod9" data-keywords="informe balance cierre anual archivo historico json">
+      <h3><span class="mod-tag">Mód. 9</span> Informe de Balance y Cierre Anual</h3>
+      <p>Emite el balance consolidado mensual o anual (PDF/XLSX) y gestiona el <strong>Cierre de Año Fiscal</strong> (incluso de forma diferida días después de enero sin perder registros del año nuevo), generando un archivo histórico <code>.json</code> consultable.</p>
+      <figure class="shot">
+        <img src="screenshots/09_balance.png" alt="Informe de Balance" />
+        <figcaption>Generación de balances y cierre del ejercicio fiscal.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod10" data-keywords="usuarios correos smtp auditoria integridad recuperacion">
+      <h3><span class="mod-tag">Mód. 10</span> Perfiles de Usuario y Correos (SMTP)</h3>
+      <p>Administra cuentas, recuperación de contraseña por correo SMTP, <strong>Comprobación de Integridad SQLite</strong>, bitácora de <strong>Auditoría</strong> exportable y visualización de la <strong>Clave Maestra de Recuperación</strong>.</p>
+      <figure class="shot">
+        <img src="screenshots/10_usuarios.png" alt="Usuarios y Correos" />
+        <figcaption>Gestión de usuarios, correo SMTP, integridad y auditoría.</figcaption>
+      </figure>
+    </section>
+
+    <section class="doc-sec" id="mod11" data-keywords="presupuesto anual oficial padron tarifas ingresos egresos superavit deficit">
+      <h3><span class="mod-tag">Mód. 11</span> Presupuesto Anual Oficial</h3>
+      <p>Módulo independiente para proyectar los <strong>Ingresos y Egresos anuales</strong> de la logia (conectado al padrón de hermanos activos y a las tarifas oficiales). Calcula en tiempo real superávit o déficit proyectado, permite clonar el presupuesto de un año al siguiente y exportarlo en PDF y Excel con fórmulas <code>SUM</code>.</p>
+    </section>
+
+    <section class="doc-sec" id="respaldos" data-keywords="respaldo zip cifrado clave maestra restaurar datos">
+      <h3>Respaldos .ZIP, Clave Maestra y Restauración</h3>
+      <ol>
+        <li>Pulsa <strong>Respaldo .ZIP</strong> en la barra superior (recomendado semanalmente o antes de actualizar).</li>
+        <li>Guarda el archivo <code>Balanz_Respaldo_AAAA-MM-DD.zip</code> en una memoria USB o nube privada.</li>
+        <li>En <strong>Módulo 10 → Ver Clave Maestra</strong>, copia y guarda tu clave de 64 caracteres hexadecimales fuera de esa computadora.</li>
+        <li>Para restaurar en una PC nueva o tras un fallo, usa <strong>Restaurar Respaldo .ZIP</strong> e introduce esa clave.</li>
+      </ol>
+    </section>
+
+    <section class="doc-sec" id="desinstalar" data-keywords="desinstalar quitar borrar appdata datos windows">
+      <h3>Cómo Desinstalar Balanz</h3>
+      <ul>
+        <li><strong>Desinstalar conservando tus datos:</strong> ve a <em>Configuración de Windows → Aplicaciones → Balanz → Desinstalar</em>. Tu base de datos cifrada y logotipo permanecen seguros en <code>%APPDATA%\balanz-tesoreria\</code>.</li>
+        <li><strong>Eliminación total (limpieza completa):</strong> después de desinstalar, y solo si ya tienes un respaldo <code>.ZIP</code> verificado fuera del equipo, elimina manualmente la carpeta <code>%APPDATA%\balanz-tesoreria\</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-sec" id="faq" data-keywords="preguntas frecuentes faq problemas ayuda smtp usuario inactivo">
+      <h3>Preguntas Frecuentes</h3>
+      <details>
+        <summary>¿Necesito internet para usar Balanz?</summary>
+        <p>No. Todo el trabajo diario, cálculos, recibos, balances y exportaciones PDF/Excel funcionan 100% sin conexión. Solo se requiere internet para enviar correos SMTP o descargar actualizaciones.</p>
+      </details>
+      <details>
+        <summary>¿Qué hago si después de actualizar me dice que el usuario está inactivo?</summary>
+        <p>Asegúrate de tener instalada la última versión desde <strong>Releases</strong>. Balanz normaliza automáticamente los usuarios heredados e impide que la logia se quede sin un Tesorero activo.</p>
+      </details>
+      <details>
+        <summary>¿Cómo escribo 10.000 pesos en un campo de monto?</summary>
+        <p>Escribe simplemente <code>10000</code> (o <code>10000.50</code> / <code>10000,50</code>) y sal del campo: Balanz lo formatea automáticamente a <strong>10.000.00</strong> y guarda el valor numérico exacto en SQLite.</p>
+      </details>
+      <details>
+        <summary>¿Dónde se guardan mis datos en Windows?</summary>
+        <p>En <code>%APPDATA%\balanz-tesoreria\balanz_tesoreria.db.enc</code> (base cifrada AES-256-GCM).</p>
+      </details>
+    </section>
+
+    <footer>
+      Balanz — Sistema de Gestión de la Tesorería &middot; Desarrollado por V.M. Alejandro Emilio Borrell Colina &middot; Luz del Sur No. 10
+    </footer>
+  </main>
+
+  <script>
+    const btnMenu = document.getElementById('btnMenu');
+    const sidebar = document.getElementById('sidebar');
+    if (btnMenu) btnMenu.addEventListener('click', () => sidebar.classList.toggle('open'));
+
+    document.querySelectorAll('#navLinks a').forEach((a) => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('#navLinks a').forEach((x) => x.classList.remove('active'));
+        a.classList.add('active');
+        sidebar.classList.remove('open');
+      });
+    });
+
+    const searchInput = document.getElementById('searchInput');
+    const sections = Array.from(document.querySelectorAll('section.doc-sec'));
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        const q = searchInput.value.trim().toLowerCase();
+        sections.forEach((sec) => {
+          if (!q) { sec.classList.remove('hidden-by-search'); return; }
+          const text = (sec.textContent + ' ' + (sec.dataset.keywords || '')).toLowerCase();
+          sec.classList.toggle('hidden-by-search', !text.includes(q));
+        });
+      });
+    }
+  </script>
+</body>
+</html>
