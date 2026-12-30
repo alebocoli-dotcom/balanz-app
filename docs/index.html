@@ -772,6 +772,7 @@
           <a class="nav-link" href="#sec-gmail">Guía A · Correo en Gmail (SMTP)</a>
           <a class="nav-link" href="#sec-drive">Guía B · Drive y Restauración</a>
           <a class="nav-link" href="#sec-ejemplo">Guía C · Caso Práctico</a>
+          <a class="nav-link" href="#sec-update">Guía D · Actualización Segura</a>
       </nav>
       <div class="sidebar-footer">
         <a class="btn-pdf-side" href="https://github.com/alebocoli-dotcom/balanz-app/releases/latest" target="_blank" rel="noopener">Descargar Instalador</a>
@@ -1506,6 +1507,51 @@
       <li><strong>Avance del Presupuesto Anual (Módulo 10):</strong> <em>Servicios</em> ejecutó <code>1,450.00 / 18,000.00</code> (<strong>8.1%</strong>); <em>Mantenimiento</em> ejecutó <code>680.00 / 12,000.00</code> (<strong>5.7%</strong>).</li>
       <li><strong>Cierre seguro (Barra Superior / Módulo 11):</strong> pulsar <strong>Guardar operaciones</strong> y generar un <strong>Respaldo .ZIP</strong> para archivar en memoria USB externa.</li>
     </ul>
+  </section>
+
+  <!-- ============ GUÍA D: ACTUALIZACIÓN SEGURA ============ -->
+  <section id="sec-update" class="module-start" style="font-size:8.9pt;line-height:1.3;">
+    <h2><span class="badge">Guía D</span>Actualización Segura de Balanz (sin perder datos)</h2>
+    <p>Balanz verifica automáticamente si existe una versión más reciente y le guía paso a paso para descargarla e instalarla sin riesgo de perder sus registros, usuarios, contraseñas ni configuraciones.</p>
+
+    <h3>1. Búsqueda automática y silenciosa al abrir</h3>
+    <ul class="tight">
+      <li><strong>Momento y frecuencia:</strong> <strong>8 segundos después</strong> de abrir el programa, Balanz consulta en segundo plano si hay una nueva versión disponible. Para no consumir datos ni saturar la red, la revisión automática se realiza como máximo <strong>una vez cada 24 horas</strong>.</li>
+      <li><strong>Comportamiento sin internet:</strong> si no hay conexión o el enlace está muy lento (espera máxima de <strong>6 segundos</strong>), el programa <strong>no muestra ningún error ni interrumpe su trabajo</strong>.</li>
+      <li><strong>Comprobación manual:</strong> en cualquier momento puede forzar la revisión desde el botón <strong>Buscar actualizaciones</strong> dentro del <strong>Módulo 11 (Perfiles de Usuario y Correos)</strong>.</li>
+    </ul>
+
+    <h3>2. Cómo avisa al usuario y permite descargarla</h3>
+    <div class="modal-flex" style="margin:6px 0 8px 0;">
+      <figure style="margin:0;flex:0 0 46%;">
+        <img src="screenshots/m_update_available.png" alt="Ventana de nueva actualización disponible" style="width:100%;object-fit:contain;">
+        <figcaption style="font-size:7.5pt;">Ventana modal centrada que aparece cuando existe una versión más reciente.</figcaption>
+      </figure>
+      <div>
+        <p style="margin:0 0 6px 0;">Cuando detecta una actualización, Balanz muestra la <strong>versión instalada</strong>, la <strong>nueva versión disponible</strong> y un resumen de las mejoras, junto con tres botones:</p>
+        <ul class="tight">
+          <li><strong>Descargar actualización:</strong> genera el respaldo previo de seguridad y abre la descarga del instalador <code>.exe</code> en su <strong>navegador web</strong> (más estable ante conexiones lentas o cortes de internet, porque permite pausar y reanudar).</li>
+          <li><strong>Recordármelo más tarde:</strong> cierra el aviso solo por esta sesión; volverá a informarle en la próxima revisión.</li>
+          <li><strong>No volver a avisar de esta versión:</strong> silencia únicamente esa versión hasta que se publique una posterior.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>3. Seguridad antes de actualizar (respaldo automático)</h3>
+    <p style="margin:0 0 6px 0;">Al pulsar <strong>Descargar actualización</strong>, Balanz genera automáticamente una copia de seguridad local cifrada (<code>Balanz_PreUpdate_....zip</code>) en la carpeta de datos de su equipo <em>antes</em> de abrir el navegador. Además, al cerrar el programa con <strong>Guardar y Salir</strong>, si la copia automática en Google Drive está activa, también se enviará su respaldo más reciente a la nube.</p>
+
+    <h3>4. Pasos para descargar e instalar sin perder sus datos</h3>
+    <div class="steps" style="margin-bottom:8px;">
+      <div class="step-row"><span class="step-num">1</span><div><strong>Descargue el instalador:</strong> pulse <strong>Descargar actualización</strong> en la ventana de Balanz (o entre manualmente en <code>github.com/alebocoli-dotcom/balanz-app/releases/latest</code>) y espere a que su navegador termine de bajar el archivo <code>.exe</code>.</div></div>
+      <div class="step-row"><span class="step-num">2</span><div><strong>Cierre Balanz antes de instalar:</strong> pulse <strong>Guardar y Salir</strong> para asegurar que todas las operaciones queden cerradas correctamente (y que se suba la copia a Google Drive si está configurada).</div></div>
+      <div class="step-row"><span class="step-num">3</span><div><strong>Ejecute el nuevo instalador:</strong> haga doble clic sobre el archivo <code>.exe</code> descargado. Al detectar su instalación previa, el instalador mostrará un aviso preguntando cómo desea proceder.</div></div>
+      <div class="step-row"><span class="step-num">4</span><div><strong>Elija siempre «SÍ — Actualizar la Versión»:</strong> esta opción actualiza únicamente los archivos del programa y <strong>conserva intactas todas sus bases de datos, usuarios, contraseñas, correos SMTP y respaldo en Google Drive</strong>.</div></div>
+      <div class="step-row"><span class="step-num">5</span><div><strong>Abra Balanz e inicie sesión:</strong> ingrese con su mismo usuario y contraseña de siempre; toda su información estará exactamente donde la dejó.</div></div>
+    </div>
+
+    <div class="callout" style="border-left-color:#dc2626;background:#fef2f2;">
+      <strong style="color:#991b1b;">Advertencia muy importante:</strong> cuando el instalador le pregunte cómo desea proceder, pulse <strong>SÍ (Actualizar la Versión)</strong>. <strong>No pulse «NO (Instalar como instalación nueva)»</strong>, ya que esa opción borra de forma permanente las bases de datos y configuraciones guardadas en la computadora.
+    </div>
   </section>
       </div>
 
