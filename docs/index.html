@@ -1170,7 +1170,7 @@
     <h2><span class="badge">Módulo 9</span>10. Informes y Cierres en Balanz</h2>
     <p>Reúne la generación de informes de balance (mensual y anual) junto con los cierres oficiales de período. En la barra superior del módulo encontrará tres botones en este orden exacto, cada uno con su propia ventana modal centrada: <strong>Cierre del Mes</strong>, <strong>Cierre de Año Fiscal</strong> y <strong>Archivo Histórico</strong>.</p>
     <figure>
-      <img src="screenshots/09_balance.png" alt="Módulo 9 Informes y Cierres en Balanz" style="max-height:220px;">
+      <img src="screenshots/09_balance.png" alt="Módulo 9 Informes y Cierres en Balanz" style="max-height:165px;">
       <figcaption>Módulo 9: generación de informes mensuales y anuales, cierres guiados y archivo histórico.</figcaption>
     </figure>
 
@@ -1203,6 +1203,11 @@
           <li><strong>Informe de Balance anual</strong> (todo el año) guardado.</li>
         </ol>
       </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px;">
+      <figure style="margin:0;padding:4px;"><img src="screenshots/m_cierre_mes.png" alt="Modal Cierre del Mes" style="max-height:90px;width:100%;object-fit:contain;"><figcaption style="font-size:7.3pt;">Modal: Cierre del Mes</figcaption></figure>
+      <figure style="margin:0;padding:4px;"><img src="screenshots/m_bal_cierre.png" alt="Modal Cierre de Año Fiscal" style="max-height:90px;width:100%;object-fit:contain;"><figcaption style="font-size:7.3pt;">Modal: Cierre de Año Fiscal</figcaption></figure>
+      <figure style="margin:0;padding:4px;"><img src="screenshots/m_bal_archivo.png" alt="Modal Archivo Histórico" style="max-height:90px;width:100%;object-fit:contain;"><figcaption style="font-size:7.3pt;">Modal: Archivo Histórico</figcaption></figure>
     </div>
     <p style="margin:6px 0 0 0;font-size:8.4pt;color:#475569;">Mientras falte alguna condición, Balanz la marcará con una cruz (<code>✗</code>) y mantendrá deshabilitado el botón de confirmación hasta completar todos los pasos. Si la copia en Google Drive está activa, al cerrar un mes también se envía automáticamente una copia mensual (<code>Balanz_CierreMes_AAAA-MM.zip</code>).</p>
   </section>
@@ -1377,6 +1382,7 @@
       <div class="step-row"><span class="step-num">3</span><div>Pulse <strong>Copiar código</strong> (Balanz incluye una clave secreta única <code>BLZ-...</code> creada solo para su logia) y luego pulse <strong>Abrir Google Apps Script</strong>. Se abrirá una pestaña nueva en su navegador.</div></div>
     </div>
 
+    <figure style="margin:6px 0 8px 0;padding:5px;"><img src="screenshots/m_drive_wizard.png" alt="Asistente Copia automática en Google Drive" style="max-height:180px;width:100%;object-fit:contain;"><figcaption style="font-size:7.6pt;">Ventana modal del Asistente: Copia automática en Google Drive (Pasos 1, 2 y 3).</figcaption></figure>
     <h3>Fase 2 — Nombrar el proyecto y pegar el código correctamente</h3>
     <div class="steps" style="margin-bottom:6px;">
       <div class="step-row"><span class="step-num">4</span><div>En la página de Google Apps Script que se abrió, pulse el botón <strong>Nuevo proyecto</strong>.</div></div>
