@@ -762,15 +762,16 @@
           <a class="nav-link" href="#sec-m3">4. Ingresos, Gastos y Recibos</a>
           <a class="nav-link" href="#sec-m4">5. Libramientos y Cheques</a>
           <a class="nav-link" href="#sec-m5">6. Libro de Caja y Conciliación</a>
-          <a class="nav-link" href="#sec-m6">7. Depósitos y Retiros</a>
+          <a class="nav-link" href="#sec-m6">7. Operaciones Bancarias</a>
           <a class="nav-link" href="#sec-m7">8. Liquidación a la Gran Logia</a>
           <a class="nav-link" href="#sec-m8">9. Tarifas Editables</a>
-          <a class="nav-link" href="#sec-m9">10. Informe de Balance y Cierre</a>
+          <a class="nav-link" href="#sec-m9">10. Informes y Cierres</a>
           <a class="nav-link" href="#sec-m10">11. Presupuesto Anual</a>
           <a class="nav-link" href="#sec-m11">12. Usuarios, Permisos y Seguridad</a>
           <div class="nav-group">Guías complementarias</div>
           <a class="nav-link" href="#sec-gmail">13. Correo en Gmail (SMTP)</a>
-          <a class="nav-link" href="#sec-ejemplo">14. Caso Práctico Completo</a>
+          <a class="nav-link" href="#sec-drive">14. Copia Automática en Drive</a>
+          <a class="nav-link" href="#sec-ejemplo">15. Caso Práctico Completo</a>
       </nav>
       <div class="sidebar-footer">
         <a class="btn-pdf-side" href="https://github.com/alebocoli-dotcom/balanz-app/releases/latest" target="_blank" rel="noopener">Descargar Instalador</a>
@@ -789,7 +790,7 @@
         <p class="hero-sub">Control financiero, contabilidad local cifrada, liquidación a la Gran Logia y reportes oficiales para Logias Masónicas</p>
         <div class="hero-actions">
           <a class="btn-primary" href="https://github.com/alebocoli-dotcom/balanz-app/releases/latest" target="_blank" rel="noopener">Descargar Balanz (Instalador)</a>
-          <a class="btn-secondary" href="Manual_de_Usuario_Balanz_Completo.pdf" target="_blank" rel="noopener">Descargar PDF (21 págs.)</a>
+          <a class="btn-secondary" href="Manual_de_Usuario_Balanz_Completo.pdf" target="_blank" rel="noopener">Descargar PDF (22 págs.)</a>
           <a class="btn-secondary" href="#sec-acceso">Explorar el Manual</a>
         </div>
         <div class="hero-author">
@@ -869,7 +870,7 @@
   <!-- ============ MÓDULO 2 ============ -->
   <section id="sec-m2" class="module-start">
     <h2><span class="badge">Módulo 2</span>3. Miembros y Cuotas</h2>
-    <p>Administra la nómina oficial de hermanos, su grado masónico, su condición de exoneración y la matriz anual de cumplimiento de cuotas mensuales. Los datos aquí registrados alimentan el conteo de membresía del Panel Principal, el Informe de Balance y la Liquidación a la Gran Logia.</p>
+    <p>Administra la nómina oficial de hermanos, su grado masónico, su condición de exoneración y la matriz anual de cumplimiento de cuotas mensuales. Los datos aquí registrados alimentan el conteo de membresía del Panel Principal, Informes y Cierres en Balanz y la Liquidación a la Gran Logia.</p>
     <figure>
       <img src="screenshots/02_miembros.png" alt="Módulo 2 Miembros y Cuotas">
       <figcaption>Módulo 2: nómina de miembros, control mensual de cuotas y herramientas de importación.</figcaption>
@@ -904,7 +905,7 @@
   <!-- ============ MÓDULO 3 ============ -->
   <section id="sec-m3" class="module-start">
     <h2><span class="badge">Módulo 3</span>4. Ingresos, Gastos y Recibos</h2>
-    <p>Es el motor contable diario de Balanz. Aquí se registran <strong>únicamente entradas y salidas reales de dinero</strong>. Los movimientos ingresados actualizan de inmediato el Libro de Caja, el Panel Principal, el Informe de Balance y el Presupuesto Anual.</p>
+    <p>Es el motor contable diario de Balanz. Aquí se registran <strong>únicamente entradas y salidas reales de dinero</strong>. Los movimientos ingresados actualizan de inmediato el Libro de Caja, el Panel Principal, Informes y Cierres en Balanz y el Presupuesto Anual.</p>
     <figure>
       <img src="screenshots/03_ingresos.png" alt="Módulo 3 Ingresos, Gastos y Recibos">
       <figcaption>Módulo 3: tarjetas superiores de registro rápido y dos acordeones (Ingresos abierto y Gastos recogido).</figcaption>
@@ -1000,31 +1001,23 @@
       </div>
     </div>
 
-    <div class="modal-block">
-      <h4><span class="tag-m">Ventana Modal</span>Conciliación Bancaria Mensual</h4>
-      <div class="modal-flex">
-        <figure>
-          <img src="screenshots/m_caja_conc.png" alt="Modal Conciliación Bancaria">
-          <figcaption>Ventana modal para cuadrar los libros de Balanz con el estado de cuenta bancario.</figcaption>
-        </figure>
-        <ul>
-          <li><strong>Año y Mes:</strong> período que desea conciliar.</li>
-          <li><strong>Saldo según Banco:</strong> cifra real tomada del estado de cuenta emitido por el banco.</li>
-          <li><strong>Saldo en Libros y Diferencia:</strong> Balanz compara ambos valores automáticamente; una diferencia de <code>0.00</code> confirma el cuadre exacto.</li>
-          <li><strong>Observaciones y Guardar:</strong> permite anotar cheques en tránsito y registrar la conciliación en el historial.</li>
-        </ul>
-      </div>
+    <div class="callout">
+      <strong>Nota de organización:</strong> la <em>Conciliación Bancaria Mensual</em> y el <em>Historial de Conciliaciones Guardadas</em> se encuentran agrupados en el <strong>Módulo 6 (Operaciones Bancarias)</strong>, mientras que el <em>Cierre del Mes</em> se realiza desde el <strong>Módulo 9 (Informes y Cierres en Balanz)</strong>.
     </div>
   </section>
 
   <!-- ============ MÓDULO 6 ============ -->
   <section id="sec-m6" class="module-start">
-    <h2><span class="badge">Módulo 6</span>7. Depósitos y Retiros en el Banco</h2>
-    <p>Controla exclusivamente los <strong>movimientos internos entre Caja (efectivo del Tesorero) y Banco</strong>. Esta separación garantiza que ingresar efectivo en el banco o extraer dinero para gastos menores no infle ni distorsione los totales reales de ingresos y gastos.</p>
+    <h2><span class="badge">Módulo 6</span>7. Operaciones Bancarias</h2>
+    <p>Agrupa en un solo lugar todas las operaciones relacionadas con el banco: <strong>Depósitos en el Banco</strong>, <strong>Retiros en el Banco</strong>, <strong>Conciliación Bancaria Mensual</strong> y el <strong>Historial de Conciliaciones Guardadas</strong>. Los movimientos internos entre Caja y Banco no inflan ni distorsionan los totales reales de ingresos y gastos.</p>
     <figure>
-      <img src="screenshots/06_bancos.png" alt="Módulo 6 Depósitos y Retiros en el Banco">
-      <figcaption>Módulo 6: historial de transferencias internas entre efectivo y cuenta bancaria.</figcaption>
+      <img src="screenshots/06_bancos.png" alt="Módulo 6 Operaciones Bancarias">
+      <figcaption>Módulo 6: operaciones bancarias con dos tablas desplegables tipo acordeón y sus filtros.</figcaption>
     </figure>
+    <ul>
+      <li><strong>Acordeón 1 — Registro de Depósitos y Retiros Bancarios (desplegado por defecto):</strong> siempre visible al abrir el módulo, con sus propios filtros por fecha, tipo y búsqueda.</li>
+      <li><strong>Acordeón 2 — Historial de Conciliaciones Guardadas (contraído por defecto):</strong> ubicado debajo; haga clic sobre su encabezado para desplegarlo y consultar o filtrar las conciliaciones cerradas.</li>
+    </ul>
 
     <div class="modal-block">
       <h4><span class="tag-m">Ventana Modal</span>Registrar Transferencia Interna (Banco ↔ Caja)</h4>
@@ -1044,8 +1037,24 @@
       </div>
     </div>
 
+    <div class="modal-block">
+      <h4><span class="tag-m">Ventana Modal</span>Conciliación Bancaria Mensual</h4>
+      <div class="modal-flex">
+        <figure>
+          <img src="screenshots/m_caja_conc.png" alt="Modal Conciliación Bancaria">
+          <figcaption>Ventana modal para cuadrar los libros de Balanz con el estado de cuenta bancario.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Año y Mes:</strong> período que desea conciliar.</li>
+          <li><strong>Saldo según Banco:</strong> cifra real tomada del estado de cuenta emitido por el banco.</li>
+          <li><strong>Saldo en Libros y Diferencia:</strong> Balanz compara ambos valores automáticamente; una diferencia de <code>0.00</code> confirma el cuadre exacto.</li>
+          <li><strong>Observaciones y Guardar:</strong> permite anotar cheques en tránsito y registrar la conciliación en el historial desplegable de este mismo módulo.</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="callout">
-      <strong>Regla contable:</strong> si recibe dinero nuevo de un hermano o donante, regístrelo en el <strong>Módulo 3 (Ingresos)</strong>. Si paga una factura o servicio, regístrelo en <strong>Módulo 3 (Gastos)</strong>. Use el Módulo 6 solo cuando el dinero cambie de bolsillo dentro de la misma logia.
+      <strong>Regla contable:</strong> si recibe dinero nuevo de un hermano o donante, regístrelo en el <strong>Módulo 3 (Ingresos)</strong>. Si paga una factura o servicio, regístrelo en <strong>Módulo 3 (Gastos)</strong>. Use el Módulo 6 para transferencias entre Caja y Banco y para cuadrar la conciliación bancaria mensual.
     </div>
   </section>
 
@@ -1157,26 +1166,45 @@
   </section>
 
   <!-- ============ MÓDULO 9 ============ -->
-  <section id="sec-m9" class="module-start">
-    <h2><span class="badge">Módulo 9</span>10. Informe de Balance y Cierre Anual</h2>
-    <p>Genera el estado financiero formal de un mes o del año completo listo para presentar en tenida o ante la Comisión de Hacienda. Reúne saldos iniciales, ingresos agrupados, gastos agrupados, traslados internos, saldo final y resumen de la membresía.</p>
+  <section id="sec-m9" class="module-start" style="font-size:9.1pt;line-height:1.3;">
+    <h2><span class="badge">Módulo 9</span>10. Informes y Cierres en Balanz</h2>
+    <p>Reúne la generación de informes de balance (mensual y anual) junto con los cierres oficiales de período. En la barra superior del módulo encontrará tres botones en este orden exacto, cada uno con su propia ventana modal centrada: <strong>Cierre del Mes</strong>, <strong>Cierre de Año Fiscal</strong> y <strong>Archivo Histórico</strong>.</p>
     <figure>
-      <img src="screenshots/09_balance.png" alt="Módulo 9 Informe de Balance">
-      <figcaption>Módulo 9: Informe de Balance mensual/anual con exportación formal y cierre del ejercicio.</figcaption>
+      <img src="screenshots/09_balance.png" alt="Módulo 9 Informes y Cierres en Balanz" style="max-height:220px;">
+      <figcaption>Módulo 9: generación de informes mensuales y anuales, cierres guiados y archivo histórico.</figcaption>
     </figure>
 
-    <h3>Elementos y flujo de trabajo</h3>
-    <table>
-      <thead><tr><th style="width:28%;">Control / Sección</th><th style="width:72%;">Para qué sirve</th></tr></thead>
+    <table style="margin-bottom:8px;">
+      <thead><tr><th style="width:28%;">Botón / Sección</th><th style="width:72%;">Para qué sirve</th></tr></thead>
       <tbody>
-        <tr><td><strong>Selector de Año y Mes</strong></td><td>Elija el período a consultar y genere el informe consolidado al instante.</td></tr>
-        <tr><td><strong>Bloque Saldos Iniciales</strong></td><td>Muestra Banco, Caja y Total al comenzar el período evaluado.</td></tr>
-        <tr><td><strong>Ingresos y Gastos</strong></td><td>Agrupa las operaciones del Módulo 3 por concepto/tipo y calcula el resultado neto (superávit o déficit).</td></tr>
-        <tr><td><strong>Resumen de Membresía</strong></td><td>Lista hermanos al día, exonerados y morosos al corte del período.</td></tr>
-        <tr><td><strong>Exportar PDF / XLS</strong></td><td>Descarga el balance con encabezado institucional y pie de firmas de las autoridades configuradas.</td></tr>
-        <tr><td><strong>Cierre Anual</strong></td><td>Consolida el ejercicio fiscal terminado, archiva el resultado en el historial y traslada los saldos finales como apertura del año siguiente.</td></tr>
+        <tr><td><strong>Selector de Año y Mes</strong></td><td>Elija el período a consultar (mensual o anual) para generar el informe con saldos, ingresos, gastos y membresía.</td></tr>
+        <tr><td><strong>Exportar PDF / XLS</strong></td><td>Descarga el balance con encabezado institucional y firmas. Al guardarlo, Balanz registra automáticamente que el informe ya fue emitido para habilitar el cierre.</td></tr>
+        <tr><td><strong>Cierre del Mes</strong></td><td>Abre una ventana modal que verifica <strong>3 condiciones obligatorias</strong> antes de proteger el mes contra modificaciones accidentales (y permite reapertura controlada con motivo en bitácora).</td></tr>
+        <tr><td><strong>Cierre de Año Fiscal</strong></td><td>Abre una ventana modal que verifica <strong>4 condiciones obligatorias</strong>, archiva el año completo, traspasa saldos al 1 de enero siguiente y reinicia la matriz de cuotas conservando los exonerados.</td></tr>
+        <tr><td><strong>Archivo Histórico</strong></td><td>Abre una ventana modal para consultar, exportar o reabrir ejercicios fiscales ya cerrados en modo solo lectura.</td></tr>
       </tbody>
     </table>
+
+    <div class="grid-2" style="gap:10px;">
+      <div class="modal-block" style="margin:0;padding:8px 10px;">
+        <h4 style="margin-bottom:4px;"><span class="tag-m">3 Condiciones</span>Para cerrar el Mes</h4>
+        <ol style="margin:0;padding-left:16px;font-size:8.6pt;line-height:1.35;">
+          <li>Haber generado y guardado la <strong>Conciliación Bancaria</strong> de este mes.</li>
+          <li>Haber generado y guardado la <strong>Liquidación a la Gran Logia</strong> de este mes.</li>
+          <li>Haber generado y guardado el <strong>Informe de Balance</strong> de este mes (PDF o XLSX).</li>
+        </ol>
+      </div>
+      <div class="modal-block" style="margin:0;padding:8px 10px;">
+        <h4 style="margin-bottom:4px;"><span class="tag-m">4 Condiciones</span>Para cerrar el Año Fiscal</h4>
+        <ol style="margin:0;padding-left:16px;font-size:8.6pt;line-height:1.35;">
+          <li><strong>Conciliación Bancaria</strong> de diciembre del presente año guardada.</li>
+          <li><strong>Liquidación a la Gran Logia</strong> de diciembre del presente año guardada.</li>
+          <li><strong>Informe de Balance</strong> de diciembre del presente año guardado.</li>
+          <li><strong>Informe de Balance anual</strong> (todo el año) guardado.</li>
+        </ol>
+      </div>
+    </div>
+    <p style="margin:6px 0 0 0;font-size:8.4pt;color:#475569;">Mientras falte alguna condición, Balanz la marcará con una cruz (<code>✗</code>) y mantendrá deshabilitado el botón de confirmación hasta completar todos los pasos. Si la copia en Google Drive está activa, al cerrar un mes también se envía automáticamente una copia mensual (<code>Balanz_CierreMes_AAAA-MM.zip</code>).</p>
   </section>
 
   <!-- ============ MÓDULO 10 ============ -->
@@ -1217,7 +1245,7 @@
     <ul>
       <li><strong>Rol / Usuario y Nombre:</strong> identifica el perfil (ej. Tesorero, Venerable Maestro, Secretario, Comisión de Hacienda).</li>
       <li><strong>Correo de Recuperación:</strong> dirección donde el usuario recibirá códigos de restablecimiento de clave.</li>
-      <li><strong>Contraseña y botón Ver:</strong> por seguridad las claves se guardan cifradas; <code>*****</code> indica que la cuenta tiene clave activa. Para cambiarla, escriba la nueva clave (puede pulsar <strong>Ver</strong> para verificarla) y pulse <strong>Guardar Cambios</strong> en la esquina superior derecha.</li>
+      <li><strong>Contraseña y botón Ver:</strong> por seguridad las claves se guardan cifradas; <code>*****</code> indica que la cuenta tiene clave activa. Para cambiarla, escriba la nueva clave (puede pulsar <strong>Ver</strong> para verificarla) y los cambios se guardan automáticamente al confirmar cada operación (no necesita botones adicionales de <em>Guardar Cambios</em>).</li>
       <li><strong>Estado y Acciones:</strong> interruptor <span class="pill-green">Activo</span> / <span class="pill-gray">Inactivo</span> para habilitar o suspender el acceso, más los botones <strong>Permisos</strong>, <strong>Recuperar</strong> y <strong>Eliminar</strong> alineados en una misma línea.</li>
     </ul>
 
@@ -1282,7 +1310,7 @@
         <h4><span class="tag-m">Modal</span>Seguridad, Respaldo y Entrega</h4>
         <figure><img src="screenshots/m_usr_sec.png" alt="Modal Seguridad y Respaldo" style="max-height:170px;"></figure>
         <ul>
-          <li>Permite ver la clave maestra de recuperación, crear/restaurar respaldos <code>.ZIP</code> y generar paquetes de entrega de tesorería.</li>
+          <li>Permite ver la clave maestra de recuperación, crear/restaurar respaldos <code>.ZIP</code>, generar paquetes de entrega de tesorería y abrir el asistente <strong>Configurar paso a paso</strong> de <strong>Copia automática en Google Drive</strong> (ver Sección 14).</li>
         </ul>
       </div>
       <div class="modal-block" style="margin:0;">
@@ -1326,13 +1354,108 @@
     </table>
 
     <div class="callout">
-      <strong>Paso 4 — Comprobación:</strong> pulse <strong>Guardar configuración</strong> y luego use el botón <strong>Probar envío</strong> hacia uno de los correos de recuperación registrados en la tabla de usuarios. Si el correo llega correctamente (revise también la carpeta de <em>Spam</em> la primera vez), el sistema de recuperación de claves ya está operativo.
+      <strong>Paso 4 — Comprobación:</strong> pulse <strong>Guardar configuración</strong> y luego use el botón <strong>Probar envío</strong> hacia uno de los correos de recuperación registrados en la tabla de usuarios. Si el correo llega correctamente (revise también la carpeta de <em>Spam</em> la primera vez), el sistema de recuperación de claves ya está operativo. Los correos se envían con diseño oficial de Balanz (logotipo institucional, nombre de la logia, contraseña temporal destacada, fecha/hora de emisión y aviso de seguridad).
     </div>
   </section>
 
   <!-- ============ 14. EJEMPLO PRÁCTICO ============ -->
+  <section id="sec-drive" class="module-start" style="font-size:8.9pt;line-height:1.3;">
+    <h2><span class="badge">Guía Nube</span>14. Cómo Configurar la Copia Automática en Google Drive</h2>
+    <p>Esta guía explica paso a paso, sin asumir conocimientos técnicos, cómo conectar <strong>Balanz</strong> con su propia cuenta personal de <strong>Google Drive</strong> para que cada logia guarde copias de seguridad cifradas automáticamente al cerrar el programa.</p>
+
+    <h3>Antes de empezar (preparación de 2 minutos)</h3>
+    <ul class="tight">
+      <li>Tenga abierta en el navegador la sesión de la cuenta de <strong>Gmail</strong> donde desea guardar las copias de la logia y verifique que haya conexión a internet.</li>
+      <li>Decida si desea usar la carpeta automática (<code>Balanz_Respaldos</code>) o una carpeta ya creada en su Google Drive (si elige una existente, tenga a mano su enlace).</li>
+      <li><strong>Lógica de funcionamiento:</strong> al cerrar Balanz (<em>Guardar y Salir</em>), muestra <em>Guardando copia en la nube...</em> e intenta subirla durante un máximo de <strong>8 segundos</strong>. Si no hay internet, la copia queda guardada localmente como <strong>pendiente</strong> y se sube sola la próxima vez que abra el programa con conexión (reintenta a los 6 segundos y cada 10 minutos). Drive conserva las últimas <strong>14 copias diarias</strong> y las últimas <strong>12 copias mensuales</strong>.</li>
+    </ul>
+
+    <h3>Fase 1 — Obtener su código privado desde Balanz</h3>
+    <div class="steps" style="margin-bottom:6px;">
+      <div class="step-row"><span class="step-num">1</span><div>Entre en <strong>Módulo 11 → Seguridad, Respaldo y Entrega</strong> y pulse el botón <strong>Configurar paso a paso</strong> para abrir el asistente.</div></div>
+      <div class="step-row"><span class="step-num">2</span><div><strong>Carpeta opcional:</strong> si desea una carpeta específica, pegue su enlace de Google Drive (ej. <code>https://drive.google.com/drive/.../folders/...</code>). Si lo deja vacío, se creará automáticamente una carpeta llamada <code>Balanz_Respaldos</code>.</div></div>
+      <div class="step-row"><span class="step-num">3</span><div>Pulse <strong>Copiar código</strong> (Balanz incluye una clave secreta única <code>BLZ-...</code> creada solo para su logia) y luego pulse <strong>Abrir Google Apps Script</strong>. Se abrirá una pestaña nueva en su navegador.</div></div>
+    </div>
+
+    <h3>Fase 2 — Nombrar el proyecto y pegar el código correctamente</h3>
+    <div class="steps" style="margin-bottom:6px;">
+      <div class="step-row"><span class="step-num">4</span><div>En la página de Google Apps Script que se abrió, pulse el botón <strong>Nuevo proyecto</strong>.</div></div>
+      <div class="step-row"><span class="step-num">5</span><div><strong>Ponga un nombre al proyecto:</strong> haga clic arriba a la izquierda donde dice <em>Proyecto sin título</em> y escriba un nombre fácil de reconocer, por ejemplo: <code>Balanz Respaldos — R.L. [Nombre]</code>. Esto es muy importante para que, cuando Google le envíe una notificación por correo avisando del permiso concedido, usted identifique de inmediato de qué aplicación se trata.</div></div>
+      <div class="step-row"><span class="step-num">6</span><div>En el editor central (<code>Código.gs</code>), <strong>borre absolutamente todo el texto que aparece por defecto</strong> pulsando <code>Ctrl + A</code> y luego <code>Supr</code> (o <code>Backspace</code>). El editor debe quedar completamente en blanco.</div></div>
+      <div class="step-row"><span class="step-num">7</span><div>Pegue el código copiado (<code>Ctrl + V</code>), verifique que la <strong>línea 1 empiece directamente con <code>// ====</code></strong> y pulse el icono del disquete <strong>Guardar</strong> (<code>Ctrl + S</code>). Confirme que desaparezca el punto naranja junto al nombre <code>Código.gs</code>.</div></div>
+    </div>
+
+    <div class="grid-2" style="gap:10px;margin-top:6px;">
+      <div style="border:1.5px solid #dc2626;background:#fef2f2;border-radius:8px;padding:8px 10px;">
+        <div style="font-size:8.1pt;font-weight:800;color:#991b1b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">✗ Así NO debe quedar (error más común)</div>
+        <pre style="margin:0;font-size:7.6pt;line-height:1.35;color:#7f1d1d;background:#fff;border:1px solid #fecaca;border-radius:4px;padding:5px;white-space:pre-wrap;">1  function myFunction() {
+2    // ==============================
+3    // Balanz - Receptor Privado...
+...
+98 }</pre>
+        <div style="font-size:7.8pt;color:#991b1b;margin-top:4px;">Si deja <code>function myFunction() {</code> y la última llave <code>}</code>, Google no encuentra la función receptora y Balanz mostrará error.</div>
+      </div>
+      <div style="border:1.5px solid #16a34a;background:#f0fdf4;border-radius:8px;padding:8px 10px;">
+        <div style="font-size:8.1pt;font-weight:800;color:#166534;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;">✓ Así SÍ debe quedar</div>
+        <pre style="margin:0;font-size:7.6pt;line-height:1.35;color:#14532d;background:#fff;border:1px solid #bbf7d0;border-radius:4px;padding:5px;white-space:pre-wrap;">1  // ==============================
+2  // Balanz - Receptor Privado...
+3  // ==============================
+...
+96 }</pre>
+        <div style="font-size:7.8pt;color:#166534;margin-top:4px;">La línea 1 comienza directamente con <code>// ====</code>. <strong>No pulse el botón «Ejecutar»</strong> dentro del editor: no es necesario para activar el servicio.</div>
+      </div>
+    </div>
+
+    <div style="page-break-before:always;"></div>
+
+    <h3 style="margin-top:0;">Fase 3 — Publicar el proyecto como Aplicación Web</h3>
+    <div class="steps" style="margin-bottom:8px;">
+      <div class="step-row"><span class="step-num">8</span><div>Arriba a la derecha en Google Apps Script, pulse el botón azul <strong>Implementar → Nueva implementación</strong>.</div></div>
+      <div class="step-row"><span class="step-num">9</span><div>En la ventana que aparece, haga clic en el <strong>icono del engranaje</strong> (junto a <em>Seleccionar tipo</em>) y elija <strong>Aplicación web</strong>.</div></div>
+      <div class="step-row"><span class="step-num">10</span><div>Complete los campos exactamente como se indica en la tabla de abajo y pulse <strong>Implementar</strong>.</div></div>
+    </div>
+
+    <table style="margin-bottom:8px;">
+      <thead><tr><th style="width:30%;">Campo en Google</th><th style="width:26%;">Valor exacto</th><th style="width:44%;">Por qué debe ir así</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Descripción</strong></td><td><em>Ej. Balanz Tesorería</em></td><td>Opcional, ayuda a identificar la versión publicada.</td></tr>
+        <tr><td><strong>Ejecutar como</strong></td><td><strong>Yo</strong> (su correo)</td><td>Permite que el script guarde archivos dentro de su propio Drive.</td></tr>
+        <tr><td><strong>Quién tiene acceso</strong></td><td><strong>Cualquier persona</strong></td><td>Indispensable para que Balanz envíe el respaldo sin pedir inicio de sesión. Nadie sin su clave secreta <code>BLZ-...</code> puede subir archivos.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="steps" style="margin-bottom:8px;">
+      <div class="step-row"><span class="step-num">11</span><div><strong>Autorizar la cuenta de Google:</strong> pulse <em>Autorizar acceso</em> y elija su cuenta de Gmail. Es normal que aparezca una advertencia diciendo <em>«Google no ha verificado esta aplicación»</em> (porque el script es privado y lo creó usted). Pulse <strong>Configuración avanzada</strong> → <strong>Ir a [nombre de su proyecto] (no seguro)</strong> → <strong>Permitir</strong>.</div></div>
+      <div class="step-row"><span class="step-num">12</span><div><strong>Copiar el enlace correcto:</strong> en la ventana final verá dos datos: <em>ID de implementación</em> y <em>Aplicación web</em>. Copie únicamente la <strong>URL de la aplicación web</strong> (comienza con <code>https://script.google.com/macros/s/...</code> y <strong>siempre termina en <code>/exec</code></strong>). No copie la dirección de la barra superior del navegador.</div></div>
+    </div>
+
+    <h3>Fase 4 — Conectar y activar en Balanz</h3>
+    <div class="steps" style="margin-bottom:8px;">
+      <div class="step-row"><span class="step-num">13</span><div>Regrese al Asistente de Balanz, pegue la URL terminada en <code>/exec</code> en el <strong>Paso 3</strong> y pulse el botón verde <strong>Probar y activar</strong>.</div></div>
+      <div class="step-row"><span class="step-num">14</span><div>Cuando confirme la conexión, el interruptor quedará activo y Balanz enviará la primera copia cifrada. Luego podrá ver su estado en <strong>Módulo 11 → Seguridad, Respaldo y Entrega</strong> y pulsar <strong>Guardar copia ahora</strong> siempre que lo desee.</div></div>
+    </div>
+
+    <h3>Si necesita corregir el código más adelante (sin cambiar el enlace)</h3>
+    <p style="margin:0 0 8px 0;">Si modifica algo en <code>Código.gs</code> después de haberlo publicado, guarde los cambios (<code>Ctrl + S</code>) y luego pulse <strong>Implementar → Gestionar implementaciones → icono del lápiz (Editar) → Versión: Nueva versión → Implementar</strong>. De ese modo conservará exactamente la misma dirección <code>/exec</code> y no tendrá que volver a pegarla en Balanz.</p>
+
+    <h3>Diagnóstico rápido: si algo falla, revise esto</h3>
+    <table style="margin-bottom:8px;">
+      <thead><tr><th style="width:32%;">Mensaje o estado en Balanz</th><th style="width:68%;">Causa más probable y solución</th></tr></thead>
+      <tbody>
+        <tr><td><strong>«No se pudo verificar el script...»</strong></td><td>Revise en este orden: <strong>(1)</strong> que no haya quedado <code>function myFunction() {}</code> en <code>Código.gs</code> (la línea 1 debe iniciar con <code>// ====</code>); <strong>(2)</strong> que en <em>Quién tiene acceso</em> haya elegido <strong>Cualquier persona</strong>; <strong>(3)</strong> que la URL pegada termine exactamente en <code>/exec</code>; <strong>(4)</strong> si corrigió el código, publique una <strong>Nueva versión</strong> en <em>Gestionar implementaciones</em>.</td></tr>
+        <tr><td><span class="pill-green">Copia al día en Google Drive</span></td><td>Todo funciona correctamente. El último respaldo ya está a salvo en su carpeta de Drive.</td></tr>
+        <tr><td><span class="pill-gold">Copia pendiente de envío</span></td><td>No es un error: simplemente no hubo conexión al cerrar. El archivo está guardado en su equipo y se subirá solo al recuperar internet.</td></tr>
+        <tr><td><span class="pill-gray">Sin configurar / Pausada</span></td><td>Todavía no se vinculó la URL o el interruptor está apagado. Pulse <strong>Configurar paso a paso</strong> o encienda el interruptor.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Regla de seguridad indispensable:</strong> el archivo que se sube a Google Drive viaja cifrado con <strong>AES-256-GCM</strong> y su <strong>Clave Maestra de Recuperación</strong> <em>nunca</em> se envía a la nube. Anótela o imprímela aparte: la necesitará si algún día desea restaurar una copia en otra computadora.
+    </div>
+  </section>
+
   <section id="sec-ejemplo" class="module-start">
-    <h2><span class="badge">Ejemplo</span>14. Caso Práctico: R.L. «Luz de la Concordia» No. 999</h2>
+    <h2><span class="badge">Ejemplo</span>15. Caso Práctico: R.L. «Luz de la Concordia» No. 999</h2>
     <p><em>Nota: los nombres, códigos e importes de esta sección son totalmente ficticios y se incluyen únicamente para ilustrar un ciclo real de trabajo mensual en Balanz.</em></p>
 
     <h3>Escenario inicial (Configuración Inicial y Módulo 5)</h3>
