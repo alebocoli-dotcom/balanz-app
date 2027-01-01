@@ -773,6 +773,7 @@
           <a class="nav-link" href="#sec-drive">Guía B · Drive y Restauración</a>
           <a class="nav-link" href="#sec-ejemplo">Guía C · Caso Práctico</a>
           <a class="nav-link" href="#sec-update">Guía D · Actualización Segura</a>
+          <a class="nav-link" href="#sec-support">Guía E · Reportar un Problema</a>
       </nav>
       <div class="sidebar-footer">
         <a class="btn-pdf-side" href="https://github.com/alebocoli-dotcom/balanz-app/releases/latest" target="_blank" rel="noopener">Descargar Instalador</a>
@@ -807,11 +808,11 @@
 
     <div class="grid-2">
       <figure>
-        <img src="screenshots/00_setup.png" alt="Configuración Inicial">
+        <img src="screenshots/00_setup.png" style="max-height:138px; width:auto; margin:0 auto;" alt="Configuración Inicial">
         <figcaption>Asistente de Configuración Inicial de la Logia.</figcaption>
       </figure>
       <figure>
-        <img src="screenshots/00_login.png" alt="Inicio de Sesión">
+        <img src="screenshots/00_login.png" style="max-height:138px; width:auto; margin:0 auto;" alt="Inicio de Sesión">
         <figcaption>Pantalla de Inicio de Sesión por rol.</figcaption>
       </figure>
     </div>
@@ -840,8 +841,8 @@
       </tbody>
     </table>
 
-    <div class="callout">
-      <strong>Lógica de uso diario:</strong> los botones de acción abren <em>ventanas modales centradas</em> que se cierran automáticamente al guardar. Las tablas extensas utilizan <em>secciones desplegables</em> (clic en la barra de título) e <em>interruptores deslizantes</em> (<span class="pill-green">Activo</span> / <span class="pill-gray">Inactivo</span>).
+    <div class="callout" style="padding:7px 10px;margin-top:6px;font-size:8.05pt;line-height:1.28;">
+      <strong>Lógica diaria y soporte:</strong> el campo <strong>Usuario</strong> del acceso es una <em>lista desplegable</em> con solo los perfiles activos, la <strong>barra de título</strong> muestra la versión instalada y los importes admiten miles (<code>10.000.00</code>) en hora local con guardado cifrado inmediato. Para reportar errores o enviar sugerencias, escriba a <strong><code>soportebalanz@gmail.com</code></strong> o pulse <strong>⚠ Reportar un problema</strong> (ver <strong>Guía E</strong>).
     </div>
   </section>
 
@@ -1245,14 +1246,15 @@
     <p>Ubicado al final del menú principal, gestiona las cuentas de acceso, los permisos por módulo, el cambio de contraseñas, el pie de firmas, el servidor de correo SMTP, los respaldos cifrados <code>.ZIP</code> y la bitácora de auditoría.</p>
     <figure>
       <img src="screenshots/11_usuarios.png" alt="Módulo 11 Perfiles de Usuario y Correos">
-      <figcaption>Tabla de usuarios con contraseñas enmascaradas (*****), interruptores estilo iPhone y acciones alineadas.</figcaption>
+      <figcaption>Tabla de usuarios con botón <strong>Guardar</strong> por fila, contraseñas enmascaradas (*****), interruptores deslizantes y acciones alineadas.</figcaption>
     </figure>
 
     <ul>
       <li><strong>Rol / Usuario y Nombre:</strong> identifica el perfil (ej. Tesorero, Venerable Maestro, Secretario, Comisión de Hacienda).</li>
       <li><strong>Correo de Recuperación:</strong> dirección donde el usuario recibirá códigos de restablecimiento de clave.</li>
-      <li><strong>Contraseña y botón Ver:</strong> por seguridad las claves se guardan cifradas; <code>*****</code> indica que la cuenta tiene clave activa. Para cambiarla, escriba la nueva clave (puede pulsar <strong>Ver</strong> para verificarla) y los cambios se guardan automáticamente al confirmar cada operación (no necesita botones adicionales de <em>Guardar Cambios</em>).</li>
-      <li><strong>Estado y Acciones:</strong> interruptor <span class="pill-green">Activo</span> / <span class="pill-gray">Inactivo</span> para habilitar o suspender el acceso, más los botones <strong>Permisos</strong>, <strong>Recuperar</strong> y <strong>Eliminar</strong> alineados en una misma línea.</li>
+      <li><strong>Contraseña y botón Ver:</strong> las claves se almacenan cifradas; <code>*****</code> indica que la cuenta tiene clave activa. Para cambiarla, escriba la nueva clave (puede pulsar <strong>Ver</strong> para verificarla) y pulse <strong>Guardar</strong> en esa misma fila.</li>
+      <li><strong>Guardado inmediato (para todos los usuarios):</strong> el <em>Nombre</em> y el <em>Correo de Recuperación</em> se guardan automáticamente en la base de datos cifrada al salir del campo, al pulsar <strong>Guardar</strong> en la fila o al pulsar <strong>Guardar operaciones</strong> en la barra superior.</li>
+      <li><strong>Estado y Acciones:</strong> interruptor <span class="pill-green">Activo</span> / <span class="pill-gray">Inactivo</span> para habilitar o suspender el acceso, más los botones <strong>Guardar</strong>, <strong>Permisos</strong>, <strong>Recuperar</strong> y <strong>Eliminar</strong> alineados en una misma línea.</li>
     </ul>
 
     <div class="grid-2">
@@ -1352,7 +1354,7 @@
       <thead><tr><th style="width:32%;">Campo en Balanz</th><th style="width:68%;">Valor exacto para Gmail</th></tr></thead>
       <tbody>
         <tr><td><strong>Servidor SMTP (Host)</strong></td><td><code>smtp.gmail.com</code></td></tr>
-        <tr><td><strong>Puerto</strong></td><td><code>587</code> (STARTTLS — recomendado) o <code>465</code> (SSL/TLS)</td></tr>
+        <tr><td><strong>Puerto</strong></td><td><code>465</code> (SSL/TLS — <strong>recomendado</strong>, más estable en redes que bloquean el 587) o <code>587</code> (STARTTLS; si falla, Balanz reintenta solo por el 465)</td></tr>
         <tr><td><strong>Usuario / Correo remitente</strong></td><td>Su dirección completa de Gmail (ej. <code>tesoreria.logia@gmail.com</code>)</td></tr>
         <tr><td><strong>Contraseña SMTP</strong></td><td>La <strong>Contraseña de Aplicación de 16 caracteres</strong> generada en el Paso 2 (puede pegarla sin espacios).</td></tr>
         <tr><td><strong>Nombre del remitente</strong></td><td>Ej. <code>Tesorería — R.L. Nombre de su Logia</code></td></tr>
@@ -1551,6 +1553,66 @@
 
     <div class="callout" style="border-left-color:#dc2626;background:#fef2f2;">
       <strong style="color:#991b1b;">Advertencia muy importante:</strong> cuando el instalador le pregunte cómo desea proceder, pulse <strong>SÍ (Actualizar la Versión)</strong>. <strong>No pulse «NO (Instalar como instalación nueva)»</strong>, ya que esa opción borra de forma permanente las bases de datos y configuraciones guardadas en la computadora.
+    </div>
+  </section>
+
+  <!-- ============ GUÍA E: REPORTAR UN PROBLEMA ============ -->
+  <section id="sec-support" class="module-start" style="font-size:8.85pt;line-height:1.3;">
+    <h2><span class="badge">Guía E</span>Reportar un Problema a Soporte</h2>
+    <p>Si aparece un fallo, un mensaje inesperado o desea enviar <strong>sugerencias para mejorar el uso y desempeño de Balanz</strong>, escriba directamente a <strong><code>soportebalanz@gmail.com</code></strong> o use la herramienta integrada del programa. Al enviar una captura de pantalla, la <strong>barra de título de la ventana</strong> ya muestra automáticamente la versión instalada.</p>
+
+    <div class="modal-flex" style="margin:6px 0 8px 0;">
+      <figure style="margin:0;flex:0 0 47%;">
+        <img src="screenshots/m_support_report.png" alt="Ventana modal Reportar un problema" style="width:100%;object-fit:contain;">
+        <figcaption style="font-size:7.4pt;">Ventana modal centrada de <strong>Reportar un problema</strong> con el módulo preseleccionado.</figcaption>
+      </figure>
+      <div>
+        <h3 style="margin:0 0 4px 0;">Cómo abrir y llenar el reporte</h3>
+        <div class="steps" style="margin:0;">
+          <div class="step-row"><span class="step-num">1</span><div>Pulse <strong>⚠ Reportar un problema</strong> en la parte inferior de la barra lateral (visible desde cualquier módulo) o en <strong>Módulo 11 → Seguridad, Respaldos y Entrega</strong>.</div></div>
+          <div class="step-row"><span class="step-num">2</span><div>Confirme el <strong>Módulo donde ocurrió</strong> (Balanz preselecciona automáticamente el que tenía abierto).</div></div>
+          <div class="step-row"><span class="step-num">3</span><div>Escriba brevemente <strong>¿Qué estabas intentando hacer?</strong> y <strong>Describe lo que ocurrió o el mensaje que viste</strong>.</div></div>
+          <div class="step-row"><span class="step-num">4</span><div>Deje marcada la casilla <strong>Incluir registro técnico de errores</strong> (solo envía errores internos sin datos financieros).</div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Tres formas de enviar el reporte</h3>
+    <table style="margin-bottom:8px;">
+      <thead><tr><th style="width:28%;">Botón</th><th style="width:72%;">Cuándo usarlo y qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Enviar por correo</strong></td><td>Ideal si tiene internet y el correo SMTP (Gmail) configurado. Envía un informe oficial con diseño institucional directo a <strong><code>soportebalanz@gmail.com</code></strong> y le confirma el código único (ej. <code>BLZ-ERR-...</code>).</td></tr>
+        <tr><td><strong>Guardar reporte (.txt)</strong></td><td>Ideal si no tiene SMTP configurado o en ese momento no hay internet. Guarda un archivo <code>Reporte_Balanz_....txt</code> listo para adjuntarlo por <strong>WhatsApp, Telegram o Gmail</strong> (junto con una captura de pantalla si lo desea).</td></tr>
+        <tr><td><strong>Copiar texto</strong></td><td>Copia el resumen al portapapeles para pegarlo inmediatamente en un mensaje de <strong>WhatsApp o Telegram</strong>.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Privacidad y contenido del reporte</h3>
+    <div class="grid-2" style="gap:10px;">
+      <div style="border:1.5px solid #16a34a;background:#f0fdf4;border-radius:8px;padding:8px 10px;">
+        <div style="font-size:8.2pt;font-weight:800;color:#166534;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">✓ Información que SÍ se incluye</div>
+        <ul class="tight" style="font-size:8.2pt;color:#14532d;margin:0;padding-left:16px;">
+          <li>Código único del reporte y fecha/hora.</li>
+          <li>Versión instalada de Balanz y sistema Windows (64 o 32 bits).</li>
+          <li>Nombre de la logia y rol activo (ej. <em>Tesorero</em>).</li>
+          <li>Módulo seleccionado, acción que intentaba hacer y su descripción.</li>
+          <li>Si deja marcada la casilla: los <strong>últimos 10 errores técnicos</strong> del archivo local <code>balanz_errores.log</code> (mensaje técnico y línea de código).</li>
+        </ul>
+      </div>
+      <div style="border:1.5px solid #dc2626;background:#fef2f2;border-radius:8px;padding:8px 10px;">
+        <div style="font-size:8.2pt;font-weight:800;color:#991b1b;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">✗ Información que NUNCA se incluye</div>
+        <ul class="tight" style="font-size:8.2pt;color:#7f1d1d;margin:0;padding-left:16px;">
+          <li>Cifras contables, saldos de banco ni caja.</li>
+          <li>Recibos, gastos, cheques ni liquidaciones.</li>
+          <li>Nombres de hermanos ni estado de sus cuotas.</li>
+          <li><strong>Contraseñas</strong> ni claves de aplicación SMTP.</li>
+          <li><strong>Clave Maestra de Recuperación</strong> ni la base de datos SQLite.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:8px;">
+      <strong>Consejo útil:</strong> cuando sea posible, acompañe su reporte de WhatsApp o Telegram con una captura de pantalla del aviso que apareció en Balanz. Así el equipo de soporte podrá identificar y corregir el problema en la próxima actualización con mucha mayor rapidez.
     </div>
   </section>
       </div>
